@@ -1,0 +1,130 @@
+Inicio
+
+Funcion principal()
+
+cedula, x(10)[{0-9}] ← obtenerCedula()
+
+crearUsuario(cedula)
+
+nombresSemana[7][n], x(50)[{A-Z},{a-z},{BS}] ← registrarNombresSemana()
+
+caloriasSemana[7][n], d[0,n] ← registrarCaloriasSemana(nombresSemana)
+
+reporteSemana, x(1000)[{A-Z},{a-z},{0-9},{BS},\n] ← generarReporteSemana(nombresSemana, caloriasSemana)
+
+guardarSemana(cedula, reporteSemana)
+
+Fin Funcion principal
+
+Funcion obtenerCedula(): x
+
+Haga
+<< “Ingrese su cédula:”
+>> cedula
+Haga hasta (cedula ≠ “”)
+
+Retornar cedula
+
+Fin Funcion obtenerCedula
+
+Funcion crearUsuario(cedula)
+
+ruta, x(50) ← “data/” + cedula + “.txt”
+
+Crear archivo ruta
+
+Escribir “REGISTRO DEL USUARIO: “ + cedula + “\n”
+
+Cerrar archivo
+
+Fin Funcion crearUsuario
+
+Funcion registrarNombresSemana(): x[][]
+
+nombres[7][]
+
+Para (dia ← 1; dia ≤ 7; 1) haga
+<< "Día ", dia  
+<< "¿Cuántos alimentos consumió hoy?"  
+>> cantidad  
+
+nombres[dia] ← nuevo arreglo x(cantidad)  
+
+Para (i ← 1; i ≤ cantidad; 1) haga  
+    << "Nombre del alimento ", i  
+    >> nombres[dia][i]  
+Fin Para
+Fin Para
+
+Retornar nombres
+
+Fin Funcion registrarNombresSemana
+
+Funcion registrarCaloriasSemana(nombres[7][n]): d[][]
+
+calorias[7][]
+
+Para (dia ← 1; dia ≤ 7; 1) haga
+calorias[dia] ← nuevo arreglo d(tamaño nombres[dia])  
+
+Para (i ← 1; i ≤ tamaño nombres[dia]; 1) haga  
+    << "Calorías de ", nombres[dia][i]  
+    >> calorias[dia][i]  
+Fin Para
+Fin Para
+
+Retornar calorias
+
+Fin Funcion registrarCaloriasSemana
+
+Funcion generarReporteSemana(nombres[7][n], calorias[7][n]): x
+
+reporte ← “”
+
+reporte ← reporte + “REPORTE SEMANAL DE ALIMENTACIÓN\n\n”
+
+Para (dia ← 1; dia ≤ 7; 1) haga
+reporte ← reporte + "Día " + dia + "\n"  
+
+totalDia ← 0  
+
+Para (i ← 1; i ≤ tamaño nombres[dia]; 1) haga  
+    reporte ← reporte +  
+        nombres[dia][i] + ": " + calorias[dia][i] + " calorías\n"  
+
+    totalDia ← totalDia + calorias[dia][i]  
+Fin Para  
+reporte ← reporte +  
+    "Total del día: " + totalDia + " calorías\n\n"
+    Fin Para
+
+Retornar reporte
+
+Fin Funcion generarReporteSemana
+
+Funcion guardarSemana(cedula, reporte)
+
+ruta, x(50) ← “data/” + cedula + “.txt”
+
+Abrir archivo ruta en modo agregar
+
+Escribir “\nNUEVA SEMANA\n”
+
+Escribir reporte
+
+Cerrar archivo
+
+Fin Funcion guardarSemana
+
+Fin
+
+
+
+
+
+
+
+
+
+
+
